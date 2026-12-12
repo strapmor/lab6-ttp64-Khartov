@@ -24,9 +24,17 @@ namespace MyCollections
 
         public T Pop()
         {
+            if (_data.Count == 0)
+                throw new InvalidOperationException();
+
             T item = Peek();
             _data.RemoveAt(_data.Count - 1);
             return item;
+        }
+
+        public void Print()
+        {
+            Console.WriteLine($"[{string.Join(", ", _data)}]");
         }
 
         public IEnumerator<T> GetEnumerator()

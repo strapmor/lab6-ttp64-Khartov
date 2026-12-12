@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MyCollections;
 
 namespace RPN
 {
@@ -21,15 +17,44 @@ namespace RPN
     ///               "--,___..--"            
     ///---------------------------------------
     ///
-    ///     bobr k#rwa +  --->  InvalidOperationException
+    ///     "bobr k#rwa +"  --->  InvalidOperationException
     /// ]]>
     /// </summary>
 
     public static class Calculator
     {
-        public static void Calculate()
+        private static double ApplyOperation(double b, double a, string op) => op switch
         {
+            "+" => a + b,
+            "-" => a - b,
+            "*" => a * b,
+            "/" => a / b,
+            "^" => Math.Pow(a, b),
+            _ => throw new NotImplementedException()
+        };
 
+        public static double Calculate(string rpnInput)
+        {
+            string[] splitted = rpnInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var stack = new MyStack<double>();
+            foreach (string substr in splitted)
+            {
+                //Console.Write("Стек: ");
+                //stack.Print();
+                if (double.TryParse(substr, out double temp))
+                {
+                    stack.Push(temp);
+                }
+                else if (Converter.IsOperator(substr))
+                {
+                    stack.Push(ApplyOperation(stack.Pop(), stack.Pop(), substr));
+                }
+                else
+                    throw new ArgumentException($"Неизвестный оператор: {substr}");
+            }
+
+            // После всех вычислений остаётся 1 элемент: это результат
+            return stack.Pop();
         }
     }
 }
