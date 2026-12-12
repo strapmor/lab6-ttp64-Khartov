@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MyCollections;
 
 namespace RPN
 {
     /// <summary>
     /// Преобразует инфиксную математическую запись в обратную польскую нотацию (RPN).
-    /// <code><![CDATA[
+    /// <![CDATA[
     ///              n__n_
     ///             /  = =\
     ///            /   ._Y_)
@@ -22,12 +18,35 @@ namespace RPN
     ///---------------------------------------
     /// 
     ///   bobr + k#rwa  --->  bobr k#rwa +
-    /// ]]></code>
+    /// ]]>
     /// </summary>
     
 
     public static class Converter
     {
+        static MyArrayList<string> Tokenize(string expression)
+        {
+            int i = 0;
+            MyArrayList<string> tokens = new MyArrayList<string>();
 
+            while (i < expression.Length)
+            {
+                char ch = expression[i];
+                if (char.IsWhiteSpace(ch))
+                {
+                    i++;
+                    continue;
+                }
+                if (char.IsDigit(ch) || ch == '.')
+                {
+
+                }
+            }
+        }
+
+        public static void Convert()
+        {
+             
+        }
     }
 }

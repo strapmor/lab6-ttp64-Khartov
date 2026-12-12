@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MyArrayList\MyCollections.csproj" />
     <ProjectReference Include="..\RPN\RPN.csproj" />
   </ItemGroup>
 

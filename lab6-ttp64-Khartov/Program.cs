@@ -7,19 +7,18 @@ namespace lab6_ttp64_Khartov
     {
         /// <summary>
         /// Обратная польская нотация
-        /*
-       ♪ Tylko jedno w głowie mam ♪
-
-                (__)  
-                (oo) _______
-          /------\/  /         \
-         / |    ||  |  Koksu 5g |
-        *  ||---||   \ _______ /
-           ~~   ~~
-
-        */
+        /// <![CDATA[
+        ///    ♪ Tylko jedno w głowie mam ♪
+        ///    
+        ///          (__)
+        ///          (oo)   __________
+        ///    /------\/    /         \
+        ///   / |    ||    |  Koksu 5g |
+        ///  *  ||---||     \ _______ /
+        ///     ~~   ~~
+        /// ]]>
         /// </summary>
-        /// <param name="args"></param>
+        /// <param name="args">Аргументы командной строки</param>
         static void Main(string[] args)
         {
             

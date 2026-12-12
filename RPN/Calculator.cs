@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 namespace RPN
 {
     /// <summary>
-    /// Вычисляет результат выражения в обратной польской нотации (RPN)
-    /// <code><![CDATA[
+    /// Вычисляет результат выражения в обратной польской нотации (RPN).
+    /// <![CDATA[
     ///                    _n__n              
     ///                   /= =  \             
     ///                  (_Y_.   \            
@@ -22,11 +22,14 @@ namespace RPN
     ///---------------------------------------
     ///
     ///     bobr k#rwa +  --->  InvalidOperationException
-    /// ]]></code>
+    /// ]]>
     /// </summary>
 
     public static class Calculator
     {
+        public static void Calculate()
+        {
 
+        }
     }
 }

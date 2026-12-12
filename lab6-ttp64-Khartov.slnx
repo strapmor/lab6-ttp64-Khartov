@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="lab6-ttp64-Khartov/lab6-ttp64-Khartov.csproj" />
-  <Project Path="MyArrayList/MyCollections.csproj" Id="2f9f8f91-6286-41e9-ac6f-4857ef3a53b8" />
+  <Project Path="MyCollections/MyCollections.csproj" Id="2f9f8f91-6286-41e9-ac6f-4857ef3a53b8" />
   <Project Path="RPN/RPN.csproj" Id="c1debfcb-3143-4941-b418-e96c712eb4e9" />
 </Solution>
