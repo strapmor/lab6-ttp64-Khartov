@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 
-namespace MyArrayList
+namespace MyCollections
 {
-    internal class MyArrayList<T> : IEnumerable<T>
+    public class MyArrayList<T> : IEnumerable<T>
     {
         private T[] _data;
         private int _count;

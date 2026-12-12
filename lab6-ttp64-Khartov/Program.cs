@@ -1,4 +1,7 @@
-﻿namespace lab6_ttp64_Khartov
+﻿using MyCollections;
+using RPN;
+
+namespace lab6_ttp64_Khartov
 {
     internal class Program
     {
@@ -19,7 +22,7 @@
         /// <param name="args"></param>
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            
         }
     }
 }
