@@ -45,9 +45,14 @@ namespace lab6_ttp64_Khartov
             {
                 str = Converter.ConvertToRpn(str);
                 Console.Write("Выражение в ОПН: ");
-                PrintGreen(str);
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine(str);
+                Console.ResetColor();
+
                 Console.Write("Результат: ");
-                PrintGreen(Calculator.Calculate(str));
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine(Calculator.Calculate(str));
+                Console.ResetColor();
             }
             catch (Exception ex)
             {
@@ -55,13 +60,6 @@ namespace lab6_ttp64_Khartov
                 Console.WriteLine(ex.Message);
                 Console.ResetColor();
             }
-        }
-
-        static void PrintGreen<T>(T output)
-        {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine(output);
-            Console.ResetColor();
         }
     }
 }
