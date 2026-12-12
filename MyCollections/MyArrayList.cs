@@ -31,10 +31,14 @@ namespace MyCollections
 
         public MyArrayList(int capacity)
         {
-            if( capacity < 0 ) throw new ArgumentOutOfRangeException(nameof(capacity), "Нельзя создать массив отрицательной длины!");
+            if (capacity < 0) throw new ArgumentOutOfRangeException(nameof(capacity), "Нельзя создать массив отрицательной длины!");
             this._data = new T[capacity];
             this._count = 0;
         }
+
+        public int IndexOf(T item) => Array.IndexOf(_data, item, 0, this.Capacity);
+
+        public bool Contains(T item) => _data.Contains(item);
 
         public void Add(T value)
         {
@@ -94,18 +98,12 @@ namespace MyCollections
         {
             for (int i = 0; i < this._count; i++)
             {
-                this._data[i] = default;
+                this._data[i] = default!;
             }
-        }
-
-        public int IndexOf(T item)
-        {
-            return Array.IndexOf(_data, item, 0, this.Capacity);
         }
 
         private void Grow()
         {
-            Console.WriteLine("Вызван Grow!");
             int newCapacity = Capacity == 0 ? defaultCapacity : Capacity * 2;
             Array.Resize(ref _data, newCapacity);
         }
@@ -126,9 +124,6 @@ namespace MyCollections
             }
         }
 
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
-        }
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
 }
